@@ -209,7 +209,7 @@ export const menuItems: MenuItem[] = [
     dietaryNotes: ["Gluten-free", "Dairy-free"],
     icon: "Fish",
     gradient: "from-rose-800 to-pink-600",
-    photo: "/arroz-camarones-kingcrab.webp",
+    photo: "/tray-shrimp-salad.webp",
     trayPricing: {
       sizes: [
         { label: "Large", labelEs: "Grande", price: "$130" },
@@ -323,6 +323,7 @@ export const menuItems: MenuItem[] = [
     dietaryNotes: ["Vegetarian", "Gluten-free", "Dairy-free"],
     icon: "LeafyGreen",
     gradient: "from-lime-900 to-green-700",
+    photo: "/tray-yuca-escabeche.webp",
     trayPricing: {
       sizes: [
         { label: "Large", labelEs: "Grande", price: "$115", serves: "Serves 40–50", servesEs: "Para 40–50" },
