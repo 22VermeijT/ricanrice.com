@@ -70,6 +70,27 @@ export const menuItems: MenuItem[] = [
     gradient: "from-green-700 to-lime-600",
     photo: "/rican-sofrito.jpg",
   },
+  {
+    id: "morcilla-puertorriquena",
+    category: "Take Home",
+    nameEs: "Morcilla puertorriqueña",
+    nameEn: "Morcilla puertorriqueña",
+    description: "Sold by the pound. $14.99 / lb.",
+    descriptionEs: "Se vende por libra. $14.99 / lb.",
+    longDescription: "Morcilla puertorriqueña, sold by the pound at $14.99.",
+    longDescriptionEs: "Morcilla puertorriqueña, a $14.99 la libra.",
+    ingredients: ["Morcilla puertorriqueña"],
+    flavorProfile: ["Savory", "Rich"],
+    spiceLevel: 2,
+    culturalContext: "Morcilla is a Christmas favorite in Puerto Rico. We sell Morcilla puertorriqueña by the pound.",
+    culturalContextEs: "La morcilla es un favorito de Navidad en Puerto Rico. Vendemos morcilla puertorriqueña por libra.",
+    pairingSuggestions: ["Arroz con gandules", "Roasted pork"],
+    cateringAvailable: true,
+    dietaryNotes: [],
+    icon: "Utensils",
+    gradient: "from-red-950 to-rose-900",
+    photo: "/morcilla-puertorriquena.jpg",
+  },
 
   // ── CATERING TRAYS ────────────────────────────────────────────────────────
 
