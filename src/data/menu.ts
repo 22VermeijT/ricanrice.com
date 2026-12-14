@@ -145,6 +145,7 @@ export const menuItems: MenuItem[] = [
     dietaryNotes: ["Gluten-free", "Dairy-free"],
     icon: "Beef",
     gradient: "from-amber-900 to-orange-800",
+    photo: "/tray-lechon-asado.webp",
     trayPricing: {
       sizes: [
         { label: "Large", labelEs: "Grande", price: "$220" },
@@ -173,7 +174,7 @@ export const menuItems: MenuItem[] = [
     dietaryNotes: ["Gluten-free", "Dairy-free"],
     icon: "UtensilsCrossed",
     gradient: "from-orange-700 to-amber-600",
-    photo: "/pollo-horneado-pan-ajo-papa.webp",
+    photo: "/tray-pollo-asado.webp",
     trayPricing: {
       sizes: [
         { label: "Large", labelEs: "Grande", price: "$150" },
