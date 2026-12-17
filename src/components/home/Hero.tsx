@@ -7,6 +7,7 @@ import { PrStar, PlantainBunch, HibiscusFlower, TropicalLeaf } from "@/component
 import Float from "@/components/ui/Float";
 import FloralCluster from "@/components/ui/FloralCluster";
 import { useLanguage } from "@/components/LanguageContext";
+import CookingCourseButton from "@/components/course/CookingCourseButton";
 
 export default function Hero() {
   const { t } = useLanguage();
@@ -139,6 +140,7 @@ export default function Hero() {
               >
                 {t.hero.menuBtn}
               </Link>
+              <CookingCourseButton className="basis-full sm:basis-auto max-w-xl shadow-[0_0_24px_rgba(200,149,44,0.45)]" />
             </motion.div>
           </div>
 

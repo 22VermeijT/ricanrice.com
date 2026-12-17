@@ -4,6 +4,7 @@ import MenuGrid from "@/components/menu/MenuGrid";
 import MenuHero from "@/components/menu/MenuHero";
 import MenuCTA from "@/components/menu/MenuCTA";
 import SofritoSpotlight from "@/components/home/SofritoSpotlight";
+import CookingCourseButton from "@/components/course/CookingCourseButton";
 
 export const metadata: Metadata = {
   title: "Full Menu — Authentic Puerto Rican Food Madison WI",
@@ -21,6 +22,12 @@ export default function MenuPage() {
   return (
     <div className="min-h-screen bg-white">
       <MenuHero />
+
+      <section className="bg-[#3B160D] py-8">
+        <div className="max-w-7xl mx-auto px-8 sm:px-12 flex justify-center">
+          <CookingCourseButton className="max-w-xl w-full shadow-[0_0_24px_rgba(200,149,44,0.35)]" />
+        </div>
+      </section>
 
       <SofritoSpotlight />
 

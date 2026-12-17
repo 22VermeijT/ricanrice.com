@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
+import CookingCourseButton from "@/components/course/CookingCourseButton";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -81,6 +82,7 @@ export default function Header() {
               </Link>
             );
           })}
+          <CookingCourseButton className="max-w-[15rem] text-xs px-3 py-2" />
           <Link
             href="/order"
             className={`text-sm font-bold px-6 py-2.5 rounded-full transition-colors ${
@@ -182,6 +184,8 @@ export default function Header() {
                   </Link>
                 );
               })}
+
+              <CookingCourseButton className="text-sm" />
 
               <Link
                 href="/order"
