@@ -1,55 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, X } from "lucide-react";
-import { useLanguage } from "@/components/LanguageContext";
-import { PrStar } from "@/components/ui/Illustrations";
-
-const ROTATE_MS = 5500;
-
-type SlideId = "restaurant" | "thanksgiving";
-
-const SLIDE_STYLES: Record<
-  SlideId,
-  { bg: string; border: string; shadow: string }
-> = {
-  restaurant: {
-    bg: "bg-[#E8192C]",
-    border: "border-black/15",
-    shadow: "0 4px 24px rgba(232,25,44,0.45)",
-  },
-  thanksgiving: {
-    bg: "bg-[#6B2E1F]",
-    border: "border-[#C8952C]/40",
-    shadow: "0 4px 20px rgba(0,0,0,0.25)",
-  },
-};
 
 export default function AnnouncementBanner() {
   const [dismissed, setDismissed] = useState(false);
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [restaurantOpen, setRestaurantOpen] = useState(false);
-  const [flyerOpen, setFlyerOpen] = useState(false);
-  const pathname = usePathname();
-  const { t } = useLanguage();
-  const tg = t.thanksgiving;
   const bannerRef = useRef<HTMLDivElement>(null);
-
-  const slides = useMemo<SlideId[]>(() => {
-    if (pathname === "/thanksgiving") return ["restaurant"];
-    return ["restaurant", "thanksgiving"];
-  }, [pathname]);
-
-  const safeIndex = slides.length > 0 ? index % slides.length : 0;
-  const activeId = slides[safeIndex] ?? "restaurant";
-  const style = SLIDE_STYLES[activeId];
-  const modalOpen = restaurantOpen || flyerOpen;
   const visible = !dismissed;
 
   useEffect(() => {
@@ -59,15 +18,6 @@ export default function AnnouncementBanner() {
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
   }, []);
-
-  // Auto-rotate when more than one slide and not paused / reduced-motion / modal open.
-  useEffect(() => {
-    if (!visible || slides.length < 2 || paused || reduceMotion || modalOpen) return;
-    const id = window.setInterval(() => {
-      setIndex((i) => (i + 1) % slides.length);
-    }, ROTATE_MS);
-    return () => window.clearInterval(id);
-  }, [visible, slides.length, paused, reduceMotion, modalOpen]);
 
   // Reserve body padding so the fixed strip doesn't cover content.
   useEffect(() => {
@@ -83,15 +33,13 @@ export default function AnnouncementBanner() {
       observer.disconnect();
       document.body.style.paddingTop = "";
     };
-  }, [visible, activeId]);
+  }, [visible]);
 
-  // Escape closes whichever modal is open; lock scroll while a modal is open.
+  // Escape closes the modal; lock scroll while it is open.
   useEffect(() => {
-    if (!modalOpen) return;
+    if (!restaurantOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setRestaurantOpen(false);
-      setFlyerOpen(false);
+      if (e.key === "Escape") setRestaurantOpen(false);
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -100,7 +48,7 @@ export default function AnnouncementBanner() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
     };
-  }, [modalOpen]);
+  }, [restaurantOpen]);
 
   if (!visible) return null;
 
@@ -108,111 +56,43 @@ export default function AnnouncementBanner() {
     <>
       <div
         ref={bannerRef}
-        className={`fixed top-[73px] left-0 right-0 z-[45] border-b transition-colors duration-300 ${style.bg} ${style.border}`}
-        style={{ boxShadow: style.shadow }}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocusCapture={() => setPaused(true)}
-        onBlurCapture={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-            setPaused(false);
-          }
-        }}
+        className="fixed top-[73px] left-0 right-0 z-[45] border-b bg-[#E8192C] border-black/15"
+        style={{ boxShadow: "0 4px 24px rgba(232,25,44,0.45)" }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-2.5 flex items-center gap-3">
-          <div className="relative flex-1 min-w-0 min-h-[1.75rem]">
-            <AnimatePresence mode="wait" initial={false}>
-              {activeId === "restaurant" ? (
+          <div className="flex-1 min-w-0 min-h-[1.75rem] flex items-center gap-3">
+            <div className="relative shrink-0 flex items-center justify-center w-5 h-5">
+              {!reduceMotion && (
                 <motion.div
-                  key="restaurant"
-                  className="flex items-center gap-3"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.25 }}
-                >
-                  <div className="relative shrink-0 flex items-center justify-center w-5 h-5">
-                    {!reduceMotion && (
-                      <motion.div
-                        className="absolute w-5 h-5 rounded-full bg-white/30"
-                        animate={{ scale: [1, 1.8, 1], opacity: [0.5, 0, 0.5] }}
-                        transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-                      />
-                    )}
-                    <div
-                      className="w-2.5 h-2.5 rounded-full bg-white"
-                      style={{ boxShadow: "0 0 8px rgba(255,255,255,0.8)" }}
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setRestaurantOpen(true)}
-                    className="flex-1 min-w-0 text-left text-xs sm:text-sm text-white font-medium truncate cursor-pointer"
-                  >
-                    We&apos;re opening a restaurant!
-                    <span className="hidden sm:inline font-normal text-white/75">
-                      {" "}
-                      — Tap to read an update from us.
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setRestaurantOpen(true)}
-                    className="shrink-0 text-xs font-bold text-[#E8192C] bg-white hover:bg-white/90 px-3 py-1 rounded-full transition-colors cursor-pointer"
-                  >
-                    Read more
-                  </button>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="thanksgiving"
-                  className="flex items-center gap-3"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.25 }}
-                >
-                  <PrStar size={12} color="#C8952C" className="shrink-0" />
-                  <button
-                    type="button"
-                    onClick={() => setFlyerOpen(true)}
-                    className="flex-1 min-w-0 text-left text-xs sm:text-sm text-white font-medium truncate cursor-pointer"
-                  >
-                    {tg.bannerText}
-                    <span className="hidden sm:inline font-normal text-white/70">
-                      {" "}
-                      · {tg.bannerSub}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFlyerOpen(true)}
-                    className="shrink-0 text-xs font-bold text-[#6B2E1F] bg-[#C8952C] hover:bg-[#d9a63d] px-3 py-1 rounded-full transition-colors cursor-pointer"
-                  >
-                    {tg.bannerCta}
-                  </button>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {slides.length > 1 && (
-            <div className="hidden sm:flex items-center gap-1.5 shrink-0" role="tablist" aria-label="Announcements">
-              {slides.map((id, i) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === safeIndex}
-                  aria-label={id === "restaurant" ? "Restaurant announcement" : "Thanksgiving announcement"}
-                  onClick={() => setIndex(i)}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    i === safeIndex ? "w-4 bg-white" : "w-1.5 bg-white/40 hover:bg-white/70"
-                  }`}
+                  className="absolute w-5 h-5 rounded-full bg-white/30"
+                  animate={{ scale: [1, 1.8, 1], opacity: [0.5, 0, 0.5] }}
+                  transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
                 />
-              ))}
+              )}
+              <div
+                className="w-2.5 h-2.5 rounded-full bg-white"
+                style={{ boxShadow: "0 0 8px rgba(255,255,255,0.8)" }}
+              />
             </div>
-          )}
+            <button
+              type="button"
+              onClick={() => setRestaurantOpen(true)}
+              className="flex-1 min-w-0 text-left text-xs sm:text-sm text-white font-medium truncate cursor-pointer"
+            >
+              We&apos;re opening a restaurant!
+              <span className="hidden sm:inline font-normal text-white/75">
+                {" "}
+                — Tap to read an update from us.
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setRestaurantOpen(true)}
+              className="shrink-0 text-xs font-bold text-[#E8192C] bg-white hover:bg-white/90 px-3 py-1 rounded-full transition-colors cursor-pointer"
+            >
+              Read more
+            </button>
+          </div>
 
           <button
             type="button"
@@ -225,7 +105,6 @@ export default function AnnouncementBanner() {
         </div>
       </div>
 
-      {/* Restaurant modal */}
       <AnimatePresence>
         {restaurantOpen && (
           <>
@@ -303,66 +182,6 @@ export default function AnnouncementBanner() {
               </motion.div>
             </motion.div>
           </>
-        )}
-      </AnimatePresence>
-
-      {/* Thanksgiving flyer modal */}
-      <AnimatePresence>
-        {flyerOpen && (
-          <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setFlyerOpen(false)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={tg.flyerAlt}
-          >
-            <motion.div
-              className="relative w-full max-w-md bg-white shadow-2xl flex flex-col max-h-[92vh]"
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 24, scale: 0.97 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={() => setFlyerOpen(false)}
-                className="absolute -top-3 -right-3 z-10 w-9 h-9 bg-white text-[#1C1C1E] flex items-center justify-center shadow-lg hover:bg-gray-100 cursor-pointer"
-                aria-label="Close"
-              >
-                <X className="w-5 h-5" />
-              </button>
-              <div className="overflow-y-auto">
-                <Image
-                  src="/thanksgiving-flyer.webp"
-                  alt={tg.flyerAlt}
-                  width={1081}
-                  height={1400}
-                  sizes="(max-width: 480px) 100vw, 448px"
-                  className="w-full h-auto"
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-3 p-4 border-t border-gray-100">
-                <Link
-                  href="/thanksgiving"
-                  onClick={() => setFlyerOpen(false)}
-                  className="text-center border-2 border-[#3B160D] text-[#3B160D] font-bold text-sm py-3 hover:bg-[#3B160D] hover:text-white transition-colors"
-                >
-                  {tg.flyerDetails}
-                </Link>
-                <Link
-                  href="/thanksgiving#thanksgiving-order"
-                  onClick={() => setFlyerOpen(false)}
-                  className="text-center bg-[#E8192C] hover:bg-[#c8000f] text-white font-bold text-sm py-3 transition-colors"
-                >
-                  {tg.orderCta}
-                </Link>
-              </div>
-            </motion.div>
-          </motion.div>
         )}
       </AnimatePresence>
     </>

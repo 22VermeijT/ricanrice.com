@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         destination: "/order",
         permanent: true,
       },
+      {
+        source: "/thanksgiving",
+        destination: "/",
+        permanent: false,
+      },
     ];
   },
 };
