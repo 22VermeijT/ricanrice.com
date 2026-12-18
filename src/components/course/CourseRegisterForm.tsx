@@ -106,7 +106,7 @@ const copy = {
 } as const;
 
 const packet = [
-  "4 evening classes at 6:00 p.m., about 3 hours each, once a week. Only 5 students.",
+  "4 evening classes at 6:00 p.m., 2 hours each, once a week. Only 5 students.",
   "Class 1 — Introduction and the base: sofrito, sazón, and adobo. You make your own sofrito and take it home.",
   "Class 2 — Rice: stewed rice (with chicken, beans, or gandules) and a good white rice.",
   "Class 3 — Stews: stewed beans, a rice, and stewed chicken or stewed beef, as the group prefers.",

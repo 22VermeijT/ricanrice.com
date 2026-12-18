@@ -36,7 +36,7 @@ const classesEs = [
 ];
 
 const faqEs = [
-  ["¿Cómo es el curso?", "4 clases en las tardes (6:00 p.m.), de 3 horas cada una, una vez por semana. Eric demuestra cada plato y después el grupo cocina junto con las tareas repartidas. Cada clase termina comiendo lo que se preparó."],
+  ["¿Cómo es el curso?", "4 clases en las tardes (6:00 p.m.), de 2 horas cada una, una vez por semana. Eric demuestra cada plato y después el grupo cocina junto con las tareas repartidas. Cada clase termina comiendo lo que se preparó."],
   ["¿Dónde es?", "En una cocina comercial licenciada en Madison (la dirección se confirma al registrarte)."],
   ["¿Necesito experiencia?", "No. El curso está hecho para principiantes y para quien ya cocina y quiere la técnica boricua."],
   ["¿En qué idioma es la clase?", "Las clases serán en español o en inglés, a preferencia del alumno."],
@@ -160,7 +160,7 @@ export default function CookingCoursePage() {
             We promise you will leave knowing how to make a well-seasoned rice — with chicken, with beans, or with gandules. A good stewed chicken or a good stewed beef. Of course, a good white rice, and how to stew beans. And how to make Puerto Rican sofrito.
           </p>
           <p className="text-[#3A3A3C] leading-relaxed">
-            Classes are in the evening at 6:00 p.m., about 3 hours each, once a week, in a licensed commercial kitchen in Madison. The address is confirmed when you register. No experience is required. Class language is Spanish or English, at the student’s preference. The price includes instruction for all 4 classes, Eric’s help between classes if you practice at home, room for an optional extra class if the group needs it, and your sofrito from class 1.
+            Classes are in the evening at 6:00 p.m., 2 hours each, once a week, in a licensed commercial kitchen in Madison. The address is confirmed when you register. No experience is required. Class language is Spanish or English, at the student’s preference. The price includes instruction for all 4 classes, Eric’s help between classes if you practice at home, room for an optional extra class if the group needs it, and your sofrito from class 1.
           </p>
           <p className="text-[#3A3A3C] leading-relaxed">
             Instructor: Eric Romero, chef and founder of Rican Rice Catering in Madison. He has been cooking since he was 11, and his sazón comes from three generations of Puerto Rican cooking.
