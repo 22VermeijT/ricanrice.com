@@ -61,7 +61,13 @@ function MenuCard({ item, onClick, index }: MenuCardProps) {
       {/* Card header — photo if available, else colour block */}
       <div
         className="relative h-44 flex items-center justify-center overflow-hidden"
-        style={item.photo ? undefined : { backgroundColor: catColor.bg }}
+        style={
+          !item.photo
+            ? { backgroundColor: catColor.bg }
+            : item.photoFit === "contain"
+              ? { backgroundColor: "#1C1C1E" }
+              : undefined
+        }
       >
         {item.photo ? (
           <Image
@@ -69,7 +75,7 @@ function MenuCard({ item, onClick, index }: MenuCardProps) {
             alt={item.nameEn}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-            className="object-cover"
+            className={item.photoFit === "contain" ? "object-contain" : "object-cover"}
           />
         ) : (
           <>

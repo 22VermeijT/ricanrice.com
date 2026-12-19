@@ -100,7 +100,13 @@ export default function MenuModal({ item, onClose }: Props) {
               {/* Hero header */}
               <div
                 className="relative h-56 sm:h-64 flex-shrink-0 overflow-hidden"
-                style={item.photo ? undefined : { backgroundColor: cc.bg }}
+                style={
+                  !item.photo
+                    ? { backgroundColor: cc.bg }
+                    : item.photoFit === "contain"
+                      ? { backgroundColor: "#1C1C1E" }
+                      : undefined
+                }
               >
                 {item.photo ? (
                   <Image
@@ -108,7 +114,7 @@ export default function MenuModal({ item, onClose }: Props) {
                     alt={item.nameEn}
                     fill
                     sizes="(max-width: 640px) 100vw, 672px"
-                    className="object-cover"
+                    className={item.photoFit === "contain" ? "object-contain" : "object-cover"}
                     priority
                   />
                 ) : (

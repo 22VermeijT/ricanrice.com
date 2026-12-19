@@ -32,6 +32,8 @@ export interface MenuItem {
   icon: string;
   gradient: string;
   photo?: string;
+  /** "contain" shows the whole photo instead of cropping it to fill the frame. */
+  photoFit?: "cover" | "contain";
   trayPricing?: TrayPricing;
 }
 
@@ -179,6 +181,35 @@ export const menuItems: MenuItem[] = [
       sizes: [
         { label: "Large", labelEs: "Grande", price: "$150" },
         { label: "Medium", labelEs: "Mediana", price: "$75" },
+      ],
+    },
+  },
+
+  {
+    id: "tray-espagueti-con-pollo",
+    category: "Catering Trays",
+    nameEs: "Espagueti con Pollo",
+    nameEn: "Puerto Rican Chicken Spaghetti",
+    description: "Spaghetti with stewed chicken in sauce.",
+    descriptionEs: "Espagueti con pollo guisado en salsa.",
+    longDescription: "Puerto Rican chicken spaghetti: spaghetti with stewed chicken in sauce, made in catering trays for parties and family gatherings.",
+    longDescriptionEs: "Espagueti con pollo al estilo puertorriqueño: espagueti con pollo guisado en salsa, preparado en bandejas de catering para fiestas y reuniones familiares.",
+    ingredients: ["Spaghetti", "Stewed chicken", "Sauce", "Sofrito"],
+    flavorProfile: ["Savory", "Saucy", "Comforting", "Hearty"],
+    spiceLevel: 1,
+    culturalContext: "Espagueti con pollo is a Puerto Rican home-cooking favorite — the kind of big pan that shows up at birthdays and family parties.",
+    culturalContextEs: "El espagueti con pollo es un favorito de la cocina casera puertorriqueña — la bandeja grande que aparece en cumpleaños y fiestas familiares.",
+    pairingSuggestions: ["Potato salad", "Elbow salad", "Arroz con gandules"],
+    cateringAvailable: true,
+    dietaryNotes: ["Dairy-free"],
+    icon: "UtensilsCrossed",
+    gradient: "from-red-800 to-orange-700",
+    photo: "/tray-espagueti-con-pollo.webp",
+    photoFit: "contain",
+    trayPricing: {
+      sizes: [
+        { label: "Large", labelEs: "Grande", price: "$125", serves: "Serves 35–40", servesEs: "Para 35–40" },
+        { label: "Medium", labelEs: "Mediana", price: "$65", serves: "Serves 15–18", servesEs: "Para 15–18" },
       ],
     },
   },
